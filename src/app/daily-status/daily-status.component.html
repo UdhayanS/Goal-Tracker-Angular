@@ -1,0 +1,62 @@
+<mat-card class="rounded-3xl shadow-xl p-6 bg-white mb-6">
+  <p class="text-lg font-semibold text-gray-700 mb-4">Filter Daily Goals</p>
+
+  <div class="flex flex-col sm:flex-row gap-4 items-center">
+    <div class="flex flex-col">
+      <label class="text-sm text-gray-500 mb-1">Start Date</label>
+      <input type="date" [(ngModel)]="startDate" class="border rounded px-3 py-1" />
+    </div>
+
+    <div class="flex flex-col">
+      <label class="text-sm text-gray-500 mb-1">End Date</label>
+      <input type="date" [(ngModel)]="endDate" class="border rounded px-3 py-1" />
+    </div>
+
+    <button 
+      class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition"
+      (click)="applyFilter()">
+      Apply Filter
+    </button>
+  </div>
+</mat-card>
+
+<!-- Daily Goals List -->
+<mat-card class="rounded-3xl shadow-xl p-6 bg-white">
+  <p class="text-lg font-semibold text-gray-700 mb-4">Daily Goals Status</p>
+
+  <div *ngIf="loading" class="text-center py-6 text-gray-500">
+    Loading daily goals...
+  </div>
+
+  <div *ngIf="!loading && filteredGoals.length === 0" class="text-center py-6 text-gray-400">
+    No daily goals found for selected date range.
+  </div>
+
+  <div *ngIf="!loading && filteredGoals.length > 0" class="space-y-4">
+    <div *ngFor="let day of filteredGoals" class="border rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+      <div class="flex justify-between items-center mb-2">
+        <span class="font-medium text-gray-700">{{ day.date | date:'fullDate' }}</span>
+        <span class="font-bold text-blue-600">{{ day.completion | number:'1.0-0' }}%</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+        <div>
+          <p class="text-xs text-gray-500">English</p>
+          <p class="text-lg">{{ goalStatus(day.goals.english) }}</p>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500">LeetCode</p>
+          <p class="text-lg">{{ goalStatus(day.goals.leetcode) }}</p>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500">Water</p>
+          <p class="text-lg">{{ goalStatus(day.goals.water) }}</p>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500">Exercise</p>
+          <p class="text-lg">{{ goalStatus(day.goals.exercise) }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</mat-card>

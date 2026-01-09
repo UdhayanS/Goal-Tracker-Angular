@@ -1,0 +1,151 @@
+<div class="min-h-screen bg-gradient-to-br from-sky-50 via-slate-100 to-purple-50 p-6 space-y-8 animate-fadeSlide">
+
+  <!-- Header -->
+  <h1 class="text-3xl font-extrabold text-gray-800 flex items-center gap-2 animate-bounce">
+    📊 Dashboard
+  </h1>
+
+  <!-- ===== Overall Progress ===== -->
+  <mat-card class="rounded-3xl shadow-xl p-6 bg-white hover:shadow-2xl transition-shadow duration-500">
+    <p class="text-sm font-semibold text-gray-500 mb-3">
+      Overall Challenge Progress
+    </p>
+
+    <div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden">
+      <div
+        class="h-full bg-gradient-to-r from-blue-400 via-blue-500 to-indigo-500 transition-all duration-700 ease-in-out"
+        [style.width.%]="progressPercentage"
+      ></div>
+    </div>
+
+    <p class="mt-2 text-sm text-gray-600 font-medium">
+      {{ completedDays }} / {{ totalDays }} days completed
+    </p>
+  </mat-card>
+
+  <!-- ===== Weekly Progress ===== -->
+  <mat-card class="rounded-3xl shadow-xl p-4 sm:p-6 bg-white hover:shadow-2xl transition-shadow duration-500">
+  <p class="text-sm font-semibold text-gray-500 mb-4 sm:mb-6">
+    Weekly Progress
+  </p>
+
+  <div class="flex items-center justify-between relative">
+    <div class="absolute left-0 right-0 top-1/2 h-1 bg-blue-200 rounded-full"></div>
+
+    <ng-container *ngFor="let day of daySteps; let i = index">
+      <div class="relative z-10 flex flex-col items-center">
+        <div
+          class="w-8 h-8 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-bold transition-transform duration-500 transform hover:scale-110"
+          [ngClass]="{
+            'bg-gradient-to-r from-blue-400 via-blue-500 to-indigo-500 text-white shadow-lg': day.completed,
+            'bg-white border-2 border-blue-400 text-blue-500': !day.completed
+          }"
+        >
+          {{ i + 1 }}
+        </div>
+
+        <span class="mt-1 sm:mt-2 text-[10px] sm:text-xs text-gray-600 font-medium">
+          {{ ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i] }}
+        </span>
+      </div>
+    </ng-container>
+  </div>
+</mat-card>
+
+
+  <!-- ===== Middle Section ===== -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+  <!-- Circular Progress -->
+  <mat-card class="rounded-3xl shadow-xl p-6 flex flex-col items-center justify-center bg-gradient-to-tr from-blue-50 to-indigo-50 hover:scale-105 transform transition-all duration-500 min-h-[300px]">
+    <p class="text-sm font-semibold text-gray-500 mb-4">
+      Completion Rate
+    </p>
+
+    <div class="relative w-48 h-48 md:w-56 md:h-56">
+      <svg class="-rotate-90 w-full h-full" viewBox="0 0 36 36">
+        <path
+          stroke-width="3"
+          stroke="#e5e7eb"
+          fill="none"
+          d="M18 2.0845
+             a 15.9155 15.9155 0 0 1 0 31.831"
+        />
+        <path
+          stroke-width="3"
+          stroke="#3b82f6"
+          fill="none"
+          stroke-linecap="round"
+          [attr.stroke-dasharray]="progressPercentage + ', 100'"
+          d="M18 2.0845
+             a 15.9155 15.9155 0 0 1 0 31.831"
+        />
+      </svg>
+
+      <div class="absolute inset-0 flex items-center justify-center">
+        <span class="text-4xl md:text-5xl font-extrabold text-blue-600 animate-pulse">
+          {{ progressPercentage }}%
+        </span>
+      </div>
+    </div>
+  </mat-card>
+
+  <!-- Today’s Tasks -->
+  <mat-card class="rounded-3xl shadow-xl p-6 bg-white hover:shadow-2xl transition-shadow duration-500 min-h-[300px]">
+    <p class="text-sm font-semibold text-gray-500 mb-4">
+      Today’s Tasks
+    </p>
+
+    <div class="grid grid-cols-1 gap-4">
+      <app-daily-goal></app-daily-goal>
+    </div>
+  </mat-card>
+
+</div>
+
+  <!-- ===== Stats ===== -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <mat-card class="stat-card bg-gradient-to-br from-purple-100 via-pink-100 to-orange-100 hover:scale-105 transform transition-all duration-500">
+      <p class="stat-title text-purple-700 font-semibold">Days Passed</p>
+      <p class="stat-value text-2xl font-bold text-purple-900">{{ daysPassed }}</p>
+    </mat-card>
+
+    <mat-card class="stat-card bg-gradient-to-br from-green-100 via-lime-100 to-yellow-100 hover:scale-105 transform transition-all duration-500">
+      <p class="stat-title text-green-700 font-semibold">Today</p>
+      <p class="stat-value text-2xl font-bold text-green-900">Day: {{ completedDays }}</p>
+    </mat-card>
+
+    <mat-card class="stat-card bg-gradient-to-br from-red-100 via-rose-100 to-pink-100 hover:scale-105 transform transition-all duration-500">
+      <p class="stat-title text-red-700 font-semibold">Remaining</p>
+      <p class="stat-value text-2xl font-bold text-red-900">{{ totalDays - daysPassed }}</p>
+    </mat-card>
+  </div>
+
+  <p class="text-lg font-semibold text-gray-700 italic text-center animate-fade">
+  "{{ currentQuote }}"
+</p>
+
+
+  <!-- ===== Clock ===== -->
+  <mat-card
+    class="rounded-3xl shadow-2xl bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 text-white p-6 transform hover:scale-105 transition-all duration-500"
+  >
+    <div class="grid grid-cols-3 text-center">
+      <div>
+        <p class="text-xs opacity-70">Passed</p>
+        <p class="text-green-400 font-bold animate-pulse">{{ timePassed }}</p>
+      </div>
+
+      <div>
+        <p class="text-xs opacity-70">Now</p>
+        <p class="text-3xl font-extrabold animate-pulse">{{ currentTime }}</p>
+      </div>
+
+      <div>
+        <p class="text-xs opacity-70">Remaining</p>
+        <p class="text-red-400 font-bold animate-pulse">{{ timeRemaining }}</p>
+      </div>
+    </div>
+  </mat-card>
+
+</div>

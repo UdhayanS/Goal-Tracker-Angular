@@ -1,0 +1,27 @@
+.goal-item {
+  background: #f9fafb;
+  padding: 12px 14px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.goal-item:hover {
+  background: #eef2ff;
+  transform: translateX(4px);
+}
+
+.goal-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+}
+
+.goal-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #4f46e5;
+  cursor: pointer;
+}
